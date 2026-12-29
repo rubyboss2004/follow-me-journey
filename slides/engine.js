@@ -49,7 +49,7 @@ const fs=()=>document.fullscreenElement?document.exitFullscreen():document.docum
 const fit=()=>{const k=Math.min(innerWidth/1920,innerHeight/1080);$('#stage').style.transform=`scale(${k}) translate(-50%,-50%)`};
 addEventListener('resize',fit);
 addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey)return;const k=e.key.toLowerCase();if($('#black').classList.contains('on')){$('#black').classList.remove('on');e.preventDefault();return}
- if(k=='escape')return menu(false);if(k=='m')return menu();if(k=='s')return musicToggle();if(k=='h')return speak();if(k=='+'||k=='=')return musicVol(.1);if(k=='-')return musicVol(-.1);if(k=='e'){sfxOn^=1;hint(sfxOn?'音效：開':'音效：關');return}if(window.PICK&&/^[1-5]$/.test(k))return PICK(+k);if(k=='f')return fs();if(k=='b'||k=='.')return $('#black').classList.add('on');
+ if(k=='escape')return menu(false);if(k=='m')return menu();if(k=='s')return musicToggle();if(k=='h')return speak();if(k=='+'||k=='=')return musicVol(.1);if(k=='-')return musicVol(-.1);if(k=='e'){sfxOn^=1;hint(sfxOn?'音效：開':'音效：關');return}if(window.PICK&&/^[0-5]$/.test(k))return PICK(+k);if(k=='f')return fs();if(k=='b'||k=='.')return $('#black').classList.add('on');
  if($('#menu').classList.contains('on'))return;
  if(['arrowright','arrowdown','pagedown',' ','enter'].includes(k)){e.preventDefault();if(!e.repeat)next()}else if(['arrowleft','arrowup','pageup','backspace'].includes(k)){e.preventDefault();if(!e.repeat)prev()}});
 // 瀏覽器規定要先按一下才能出聲，所以第一次按鍵或點擊時開始配樂

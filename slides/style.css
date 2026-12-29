@@ -55,3 +55,4 @@
 .hd{transition:.5s;border-bottom:9px solid transparent}.hd.off{color:transparent;border-color:var(--c)}
 /* 十座城 */
 .cty{position:absolute;width:344px;height:380px;border:0;background:none;padding:0;cursor:pointer}.cty img{width:100%;filter:brightness(.38) saturate(.35);transition:.5s cubic-bezier(.2,1.6,.4,1)}.cty.on img{filter:drop-shadow(0 0 34px #FFD45C);transform:scale(1.06)}
+.openb{position:absolute;right:50px;bottom:44px;border:6px solid var(--cream);border-radius:26px;background:#1D4A86;color:#fff;font:700 60px/1.5 Zhu;padding:12px 24px 14px 38px;cursor:pointer;box-shadow:0 8px 0 rgba(70,40,10,.35);transition:transform .3s}.openb:hover{transform:scale(1.06)}
