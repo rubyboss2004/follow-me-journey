@@ -19,7 +19,10 @@
 #wipe.go{animation:wipe 1.1s cubic-bezier(.6,.05,.35,1)}#wipe.back{animation:wipe 1.1s cubic-bezier(.6,.05,.35,1) reverse}@keyframes wipe{0%{left:-2300px}45%,55%{left:-170px}100%{left:1960px}}
 #wipe img{position:absolute;left:50%;top:50%;width:760px;transform:translate(-50%,-50%)}
 /* 地圖 */
-.map{position:absolute;width:1920px;height:1280px;top:0;left:0}.pin{position:absolute;width:190px;height:190px;margin:-95px;filter:drop-shadow(0 8px 8px rgba(60,35,10,.4));transition:filter .8s}.pin.off{filter:grayscale(1) opacity(.55)}.pin.now{animation:hop 1.6s infinite}@keyframes hop{50%{transform:translateY(-22px)}}
+.map{position:absolute;width:1920px;height:1280px;top:0;left:0}/* 貼紙＝灰的一張＋彩色的一張疊在一起，點亮時彩色那張淡入（不切換 filter，有的瀏覽器不會重畫） */
+.pin{position:absolute;width:190px;height:190px;margin:-95px}.pin img{position:absolute;inset:0;width:100%;height:100%;transition:opacity .6s}.pin .g{filter:grayscale(1);opacity:0}.pin .c{filter:drop-shadow(0 8px 8px rgba(60,35,10,.4))}.pin.off .g{opacity:.55}.pin.off .c{opacity:0}
+.pin:before{content:"";position:absolute;inset:-46px;border-radius:50%;background:radial-gradient(closest-side,#FFC933 0 72%,rgba(255,212,92,.6) 80%,rgba(255,226,140,0) 100%);opacity:0;transition:opacity .6s}.pin.now{animation:hop 1.6s infinite;z-index:2}.pin.now:before,.pin.lit:before{opacity:1}
+@keyframes hop{50%{transform:translateY(-22px)}}
 .road{fill:none;stroke-linecap:round}.draw{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 2.4s ease-in-out}.on .draw,.draw.on{stroke-dashoffset:0}
 /* 規則 */
 .rule{position:absolute;left:70px;top:165px;width:980px}.rule .n{display:inline-block;width:150px;height:150px;border-radius:50%;background:var(--c);color:#fff;font-size:100px;line-height:150px;text-align:center;font-family:"Arial Rounded MT Bold",Zhu}.rule p{font-size:80px;white-space:nowrap;line-height:1.75;margin-top:34px}
@@ -55,4 +58,5 @@
 .hd{transition:.5s;border-bottom:9px solid transparent}.hd.off{color:transparent;border-color:var(--c)}
 /* 十座城 */
 .cty{position:absolute;width:344px;height:380px;border:0;background:none;padding:0;cursor:pointer}.cty img{width:100%;filter:brightness(.38) saturate(.35);transition:.5s cubic-bezier(.2,1.6,.4,1)}.cty.on img{filter:drop-shadow(0 0 34px #FFD45C);transform:scale(1.06)}
-.openb{position:absolute;right:50px;bottom:44px;border:6px solid var(--cream);border-radius:26px;background:#1D4A86;color:#fff;font:700 60px/1.5 Zhu;padding:12px 24px 14px 38px;cursor:pointer;box-shadow:0 8px 0 rgba(70,40,10,.35);transition:transform .3s}.openb:hover{transform:scale(1.06)}
+.homelogo{position:absolute;left:26px;top:20px;width:520px;filter:drop-shadow(0 6px 6px rgba(20,30,60,.35))}
+.openb{position:absolute;right:50px;bottom:34px;border:6px solid var(--cream);border-radius:26px;background:#1D4A86;color:#fff;font:700 50px/1.5 Zhu;padding:6px 18px 8px 28px;cursor:pointer;box-shadow:0 8px 0 rgba(70,40,10,.35);transition:transform .3s}.openb:hover{transform:scale(1.06)}

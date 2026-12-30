@@ -2,8 +2,9 @@
 let DIR='';
 const PIN=[[517,860],[1020,935],[1233,325],[1590,400],[660,590]],PN=['伯利恆','曠野','加利利海','低加坡里','耶路撒冷'];
 const ROAD='M517 860C680 990 860 1010 1020 935S1010 600 1100 480S1190 400 1233 325S1470 480 1590 400S1500 90 1240 110S780 330 660 590';
+const pinHTML=(p,i,c='')=>`<div class="pin ${c}" style="left:${p[0]}px;top:${p[1]}px"><img class="g" src="素材/徽章${i+1}.svg" alt=""><img class="c" src="素材/徽章${i+1}.svg" alt=""></div>`;
 // 旅程地圖：now＝現在這一站；done＝這一站已經點亮
-const mapHTML=(now,done)=>`<div class="cam"><div class="map"><img src="圖/地圖.jpg" width="1920" height="1280" alt=""><svg width="1920" height="1280" style="position:absolute;left:0;top:0">${roadSVG}</svg>${PIN.map((p,i)=>`<img class="pin ${i==now?(done?'lit':'now'):DONE.get().includes(i+1)?'':'off'}" src="素材/徽章${i+1}.svg" style="left:${p[0]}px;top:${p[1]}px" alt="">`).join('')}</div></div>`;
+const mapHTML=(now,done)=>`<div class="cam"><div class="map"><img src="圖/地圖.jpg" width="1920" height="1280" alt=""><svg width="1920" height="1280" style="position:absolute;left:0;top:0">${roadSVG}</svg>${PIN.map((p,i)=>pinHTML(p,i,i==now?(done?'lit':'now'):DONE.get().includes(i+1)?'':'off')).join('')}</div></div>`;
 const roadSVG=`<path class="road" d="${ROAD}" stroke="#D9B27C" stroke-width="34"/><path class="road" d="${ROAD}" stroke="#FFF6E2" stroke-width="22"/><path class="road" d="${ROAD}" stroke="#C38D6A" stroke-width="7" stroke-dasharray="1 24"/>`;
 const cap=(i,t,o,c='')=>`<div class="cap ${c}" data-in="${i}"${o?` data-out="${o}"`:''}>${z(t)}</div>`;
 const bg=n=>`<div class="cam"><img class="bg" src="圖/${DIR}/${n}.jpg" alt=""><!--fx--></div>`;
