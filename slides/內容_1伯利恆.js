@@ -10,8 +10,6 @@ const PC=['3_綿羊與牧杖','2_馬槽','6_書卷與星星','4_駱駝與禮物'
 
 DIR='1_伯利恆';HOME='index.html';
 SCENES.push(
-{name:'旅程地圖：出發',tag:'出發',n:2,cam:[[960,640,1],[517,800,1.9]],camH:1280,snd:['','ding'],html:()=>mapHTML(0)+`<div class="cap" data-in="1">${z('我們要去伯利恆！')}</div>`,
- note:['我們要出發了！大家看地圖。','這一站，我們要去伯利恆。']},
 {name:'伯利恆',tag:'出發',n:3,say:{1:'希_伯利恆'},snd:['','ding','pop'],html:`<div class="fill sky">${tw(40)}<img data-in="0" style="position:absolute;left:80px;top:140px;height:860px;--d:.3s" src="素材/1_主圖_伯利恆與馬槽.svg" alt=""><div style="position:absolute;left:850px;right:40px;top:150px;text-align:center;color:#fff"><div data-in="0" class="pop" style="--d:.6s;font-size:200px;line-height:1.3">${z('伯利恆')}</div><div data-in="0" style="--d:1s;font-size:104px;color:#F3D476">${z('尋見救主')}</div></div>
  <div class="card" data-in="1" style="left:920px;top:660px;width:900px;height:300px;padding:34px;text-align:center;background:var(--c)"><img src="素材/希_伯利恆.svg" style="height:130px" alt=""><div style="color:#fff;font-size:60px;margin-top:8px">bet LE-khem</div>${spk().replace('class="spk"','class="spk" style="top:auto;bottom:26px;right:28px;width:108px;height:108px"')}</div>
  <div class="card" data-in="2" style="left:920px;top:660px;width:900px;height:300px"><img src="素材/5_麥穗與麵包.svg" style="position:absolute;left:30px;top:36px;height:230px" alt=""><div style="position:absolute;left:300px;right:20px;top:34px;font-size:78px;text-align:center;line-height:1.5">${z('意思是<br><span class="r">糧食之家</span>')}</div></div></div>`,
@@ -47,6 +45,6 @@ SCENES.push(
  note:['博士獻上黃金、乳香、沒藥。','我們可以獻上時間，用新的一年來親近神。','想一想：每天的什麼時候？早上起床、睡覺前？要用幾分鐘？','寫在身分證背面的「我的 2027 期許」。小小孩可以請老師幫忙寫。']},
 {name:'過關！',tag:'過關',mus:'happy',n:2,cls:'sky',snd:['win','stamp'],html:()=>tw(40)+`<div class="burst on" style="top:460px">${burst}</div><div data-in="0" data-out="1" class="center pop" style="top:320px;font-size:260px;color:#F3D476;line-height:1.4">${z('過關了！')}</div><div data-in="1" class="fade" style="position:absolute;left:310px;top:140px;width:1300px"><img src="素材/名牌背面_藍.png" style="width:1300px;border-radius:18px;display:block" alt=""></div><img data-in="1" class="stamp" src="素材/徽章1.svg" style="position:absolute;width:290px;left:363px;top:388px" id="stk" alt=""><div class="cap" data-in="1" style="--d:1.1s">${z('貼上伯利恆的<span class="r">貼紙</span>！')}</div>`,
  note:['恭喜大家，過關了！','把貼紙貼在身分證背面的伯利恆那一格。拿到貼紙，跟老師說 Toda（謝謝）！']},
-{name:'地圖：點亮伯利恆',tag:'過關',n:2,mus:'happy',cam:[[517,800,1.7],[960,640,1]],camH:1280,snd:['win','pop'],html:()=>mapHTML(0,1)+cap(1,'旅程繼續往前走！'),go:()=>DONE.add(1),
+{name:'地圖：點亮伯利恆',tag:'過關',n:2,mus:'happy',cam:[[517,880,1.7],[960,740,1]],camH:1280,snd:['win','pop'],html:()=>mapHTML(0,1)+cap(1,'旅程繼續往前走！'),go:()=>DONE.add(1),
  note:['伯利恆亮起來了！','再按一下，會回到選站的地圖。']}
 );

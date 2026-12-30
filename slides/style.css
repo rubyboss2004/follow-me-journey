@@ -19,9 +19,12 @@
 #wipe.go{animation:wipe 1.1s cubic-bezier(.6,.05,.35,1)}#wipe.back{animation:wipe 1.1s cubic-bezier(.6,.05,.35,1) reverse}@keyframes wipe{0%{left:-2300px}45%,55%{left:-170px}100%{left:1960px}}
 #wipe img{position:absolute;left:50%;top:50%;width:760px;transform:translate(-50%,-50%)}
 /* 地圖 */
-.map{position:absolute;width:1920px;height:1280px;top:0;left:0}/* 貼紙＝灰的一張＋彩色的一張疊在一起，點亮時彩色那張淡入（不切換 filter，有的瀏覽器不會重畫） */
-.pin{position:absolute;width:190px;height:190px;margin:-95px}.pin img{position:absolute;inset:0;width:100%;height:100%;transition:opacity .6s}.pin .g{filter:grayscale(1);opacity:0}.pin .c{filter:drop-shadow(0 8px 8px rgba(60,35,10,.4))}.pin.off .g{opacity:.55}.pin.off .c{opacity:0}
-.pin:before{content:"";position:absolute;inset:-46px;border-radius:50%;background:radial-gradient(closest-side,#FFC933 0 72%,rgba(255,212,92,.6) 80%,rgba(255,226,140,0) 100%);opacity:0;transition:opacity .6s}.pin.now{animation:hop 1.6s infinite;z-index:2}.pin.now:before,.pin.lit:before{opacity:1}
+.map{position:absolute;width:1920px;height:1280px;top:0;left:0}/* 地圖底圖調淡，貼紙才跳得出來；數字越小越淡 */
+.map{background:#FFF9EC}.map>img{opacity:.7}
+/* 貼紙＝灰的一張＋彩色的一張疊在一起，點亮時彩色那張淡入（不切換 filter，有的瀏覽器不會重畫） */
+.pin{position:absolute;width:190px;height:190px;margin:-95px}.pin img{position:absolute;inset:0;width:100%;height:100%;transition:opacity .6s}.pin .g{filter:grayscale(1) contrast(.42) brightness(1.42) sepia(.28) drop-shadow(0 4px 4px rgba(60,35,10,.22));opacity:0}.pin .c{filter:drop-shadow(0 8px 8px rgba(60,35,10,.4))}.pin.off .g{opacity:1}.pin.off .c{opacity:0}
+.pin .nm{position:absolute;left:50%;top:100%;transform:translate(-50%,8px);background:var(--cream);border-radius:14px;padding:0 5px 0 12px;font:700 44px/1.45 Zhu;color:var(--navy);white-space:nowrap;box-shadow:0 5px 0 rgba(70,40,10,.3);transition:color .6s}.pin .nm.side{left:100%;top:50%;transform:translate(16px,-50%)}.pin.off .nm{color:#8d877c}
+.pin:before{content:"";position:absolute;inset:-7px;border-radius:50%;background:#FFFDF6;box-shadow:0 0 0 6px #E3BC6E,0 8px 14px 4px rgba(60,35,10,.22);opacity:0;transition:opacity .6s}.pin.now{animation:hop 1.6s infinite;z-index:2}.pin.now:before,.pin.lit:before{opacity:1}
 @keyframes hop{50%{transform:translateY(-22px)}}
 .road{fill:none;stroke-linecap:round}.draw{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 2.4s ease-in-out}.on .draw,.draw.on{stroke-dashoffset:0}
 /* 規則 */
