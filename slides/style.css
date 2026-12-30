@@ -68,3 +68,10 @@
 .mvg{position:absolute;left:90px;right:90px;top:300px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}.mvc{height:252px;background:var(--cream);border-radius:36px;box-shadow:0 10px 0 rgba(94,59,18,.25);display:flex;align-items:center;justify-content:center;gap:6px;outline:0 solid #D6281C}.mvc svg{width:200px;height:220px;flex:none}.mvc span{font-size:74px;white-space:nowrap}.mvc.on{outline-width:14px;background:#FFE9A8}.mvc.used{opacity:.35}
 .mvg{transition:opacity .3s}.got .mvg{opacity:0}.mvr{position:absolute;left:90px;top:160px;width:1740px;height:690px;background:var(--cream);border-radius:46px;box-shadow:0 14px 0 rgba(94,59,18,.25);display:flex;align-items:center;visibility:hidden;opacity:0;transform:scale(.6);transition:transform .5s cubic-bezier(.2,1.5,.4,1),opacity .3s}.mvr.on{visibility:visible;opacity:1;transform:none}.mvp{flex:none;width:680px;padding:20px 0 0 40px}.mvp svg{width:620px;height:620px;display:block}.mvt{flex:1;text-align:center}.mvt b{display:block;font-size:210px;line-height:1.4;color:#D6281C;white-space:nowrap}.mvt p{font-size:100px;line-height:1.6;white-space:nowrap}
 .who2{display:inline-block;border-radius:18px;padding:0 10px 0 20px;color:#fff;font-size:70px;line-height:1.5;white-space:nowrap}
+
+/* 平板／手機的按鈕列 */
+#tbar{display:none}body.touch{cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}body.touch #bar{display:none}
+body.touch #tbar{position:fixed;left:0;right:0;bottom:0;height:64px;display:flex;gap:8px;justify-content:center;padding:7px 10px;background:#0c1730;z-index:90}
+#tbar button{flex:0 1 110px;min-width:0;padding:0 6px;border:0;border-radius:12px;font:700 18px/1 "PingFang TC","Noto Sans TC",sans-serif;white-space:nowrap;background:#33456b;color:#fff;box-shadow:none;margin:0;touch-action:manipulation}#tbar .go{flex:1 1 200px;font-size:22px;background:#FFF8E7;color:#192C50}
+/* 舞台還沒算好大小前先不佔位，免得平板把整頁縮放錯 */
+html,body{position:fixed;inset:0;width:100%;overflow:hidden}#stage{transform:scale(0)}
