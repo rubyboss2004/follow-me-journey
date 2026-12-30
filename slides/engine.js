@@ -33,7 +33,7 @@ function apply(){const s=SCENES[si],e=$('#sc');$$('[data-in]',e).forEach(x=>{con
 // 字幕盡量放一行：太長先縮小一點，還是放不下才平均分兩行
 function fitCap(e){$$('.cap',e).forEach(c=>{if($('small',c))return;const g=document.createRange();g.selectNodeContents(c);c.style.whiteSpace='nowrap';const w=g.getBoundingClientRect().width/$('#stage').getBoundingClientRect().width*1920;c.style.whiteSpace='';const k=1660/w;if(k<1&&k>.76)c.style.fontSize=Math.floor(84*k)+'px'})}
 // 左上角的環節標題：每節設 tag，連續同名算同一個環節；點點是整站的進度
-const TAGC={出發:'#B05E24',聽故事:'#1D4A86',聽規則:'#A8452F',玩遊戲:'#A8452F',真實故事:'#6B4A2F',今日希伯來語:'#2F6668',行動:'#5F6E2A',過關:'#B05E24'};let tagNow=-1;
+const TAGC={出發:'#B05E24',聽聖經:'#1D4A86',聽規則:'#A8452F',玩遊戲:'#A8452F',真實事件:'#6B4A2F',今日希伯來語:'#2F6668',行動:'#5F6E2A',過關:'#B05E24'};let tagNow=-1;
 function drawTag(){const e=$('#tag'),t=SCENES[si].tag;e.style.display=t?'':'none';if(!t)return;const R=[];let cur=0;SCENES.forEach((s,i)=>{if(s.tag&&(!i||s.tag!=SCENES[i-1].tag))R.push(s.tag);if(i==si)cur=R.length-1});
  e.style.background=TAGC[t]||'#1D4A86';e.innerHTML='<span>'+z(t)+'</span><i>'+R.map((_,i)=>`<b class="${i<cur?'ok':i==cur?'on':''}"></b>`).join('')+'</i>';if(cur!=tagNow){tagNow=cur;e.classList.remove('new');e.offsetWidth;e.classList.add('new')}}
 function render(){drawTag();mood(SCENES[si].mus||'story');const s=SCENES[si],e=$('#sc');e.className='sc '+(s.cls||'');e.innerHTML=typeof s.html=='function'?s.html():s.html;const c=$('.cam',e);if(c)c.style.transition='none';s.init&&s.init(e);fitCap(e);const k=st;st=-1;apply2(k);function apply2(k){st=k;apply();if(c){c.offsetWidth;c.style.transition=''}}}
