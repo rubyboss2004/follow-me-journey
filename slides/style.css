@@ -23,7 +23,7 @@
 .map{background:#FFF9EC}.map>img{opacity:.7}
 /* 貼紙＝灰的一張＋彩色的一張疊在一起，點亮時彩色那張淡入（不切換 filter，有的瀏覽器不會重畫） */
 .pin{position:absolute;width:190px;height:190px;margin:-95px}.pin img{position:absolute;inset:0;width:100%;height:100%;transition:opacity .6s}.pin .g{filter:grayscale(1) contrast(.42) brightness(1.42) sepia(.28) drop-shadow(0 4px 4px rgba(60,35,10,.22));opacity:0}.pin .c{filter:drop-shadow(0 8px 8px rgba(60,35,10,.4))}.pin.off .g{opacity:1}.pin.off .c{opacity:0}
-.pin .nm{position:absolute;left:50%;top:100%;transform:translate(-50%,8px);background:var(--cream);border-radius:14px;padding:0 5px 0 12px;font:700 44px/1.45 Zhu;color:var(--navy);white-space:nowrap;box-shadow:0 5px 0 rgba(70,40,10,.3);transition:color .6s}.pin .nm.side{left:100%;top:50%;transform:translate(16px,-50%)}.pin.off .nm{color:#8d877c}
+.pin .nm{position:absolute;left:50%;top:100%;transform:translate(-50%,8px);background:var(--cream);border-radius:14px;padding:0 5px 0 12px;font:700 44px/1.45 Zhu,"PingFang TC",sans-serif;color:var(--navy);white-space:nowrap;box-shadow:0 5px 0 rgba(70,40,10,.3);transition:color .6s}.pin .nm.side{left:100%;top:50%;transform:translate(16px,-50%)}.pin.off .nm{color:#8d877c}
 .pin:before{content:"";position:absolute;inset:-7px;border-radius:50%;background:#FFFDF6;box-shadow:0 0 0 6px #E3BC6E,0 8px 14px 4px rgba(60,35,10,.22);opacity:0;transition:opacity .6s}.pin.now{animation:hop 1.6s infinite;z-index:2}.pin.now:before,.pin.lit:before{opacity:1}
 @keyframes hop{50%{transform:translateY(-22px)}}
 .road{fill:none;stroke-linecap:round}.draw{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 2.4s ease-in-out}.on .draw,.draw.on{stroke-dashoffset:0}
@@ -49,7 +49,7 @@
 #wipe.cover{left:-170px;transition:left .55s cubic-bezier(.6,.05,.35,1)}
 #hint{position:absolute;left:40px;top:150px;z-index:65;font:700 34px/1 "PingFang TC";background:rgba(255,248,231,.94);padding:18px 26px;border-radius:16px;opacity:0;transition:.3s}#hint.on{opacity:1}
 /* 選站地圖 */
-.pinb{position:absolute;width:250px;margin:-125px;border:0;background:none;padding:0;cursor:pointer;font:700 50px/1.5 Zhu;color:var(--navy);transition:transform .3s}.pinb img{width:210px;display:block;margin:0 auto -6px;filter:drop-shadow(0 8px 8px rgba(60,35,10,.4))}.pinb:hover{transform:scale(1.1)}
+.pinb{position:absolute;width:250px;margin:-125px;border:0;background:none;padding:0;cursor:pointer;font:700 50px/1.5 Zhu,"PingFang TC",sans-serif;color:var(--navy);transition:transform .3s}.pinb img{width:210px;display:block;margin:0 auto -6px;filter:drop-shadow(0 8px 8px rgba(60,35,10,.4))}.pinb:hover{transform:scale(1.1)}
 .pinb span{display:inline-block;background:var(--cream);border-radius:16px;padding:0 6px 0 14px;white-space:nowrap;box-shadow:0 5px 0 rgba(70,40,10,.3);margin:0 -60px;position:relative}.pinb.todo img{animation:hop 1.8s infinite}.pinb.soon{cursor:default}.pinb.soon img{filter:grayscale(1) opacity(.55)}
 .pinb.ok:after{content:"✓";position:absolute;right:8px;top:-6px;width:70px;height:70px;border-radius:50%;background:#6E7C35;color:#fff;font:700 50px/70px Arial;border:6px solid var(--cream);box-sizing:content-box}
 /* 環節標題 */
@@ -62,7 +62,7 @@
 /* 十座城 */
 .cty{position:absolute;width:344px;height:380px;border:0;background:none;padding:0;cursor:pointer}.cty img{width:100%;filter:brightness(.38) saturate(.35);transition:.5s cubic-bezier(.2,1.6,.4,1)}.cty.on img{filter:drop-shadow(0 0 34px #FFD45C);transform:scale(1.06)}
 .homelogo{position:absolute;left:26px;top:20px;width:520px;filter:drop-shadow(0 6px 6px rgba(20,30,60,.35))}
-.openb{position:absolute;right:50px;bottom:34px;border:6px solid var(--cream);border-radius:26px;background:#1D4A86;color:#fff;font:700 50px/1.5 Zhu;padding:6px 18px 8px 28px;cursor:pointer;box-shadow:0 8px 0 rgba(70,40,10,.35);transition:transform .3s}.openb:hover{transform:scale(1.06)}
+.openb{position:absolute;right:50px;bottom:34px;border:6px solid var(--cream);border-radius:26px;background:#1D4A86;color:#fff;font:700 50px/1.5 Zhu,"PingFang TC",sans-serif;padding:6px 18px 8px 28px;cursor:pointer;box-shadow:0 8px 0 rgba(70,40,10,.35);transition:transform .3s}.openb:hover{transform:scale(1.06)}
 
 /* 第 2 關：抽走法 */
 .mvg{position:absolute;left:90px;right:90px;top:300px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}.mvc{height:252px;background:var(--cream);border-radius:36px;box-shadow:0 10px 0 rgba(94,59,18,.25);display:flex;align-items:center;justify-content:center;gap:6px;outline:0 solid #D6281C}.mvc svg{width:200px;height:220px;flex:none}.mvc span{font-size:74px;white-space:nowrap}.mvc.on{outline-width:14px;background:#FFE9A8}.mvc.used{opacity:.35}
@@ -75,3 +75,5 @@ body.touch #tbar{position:fixed;left:0;right:0;bottom:0;height:64px;display:flex
 #tbar button{flex:0 1 110px;min-width:0;padding:0 6px;border:0;border-radius:12px;font:700 18px/1 "PingFang TC","Noto Sans TC",sans-serif;white-space:nowrap;background:#33456b;color:#fff;box-shadow:none;margin:0;touch-action:manipulation}#tbar .go{flex:1 1 200px;font-size:22px;background:#FFF8E7;color:#192C50}
 /* 舞台還沒算好大小前先不佔位，免得平板把整頁縮放錯 */
 html,body{position:fixed;inset:0;width:100%;overflow:hidden}#stage{transform:scale(0)}
+/* 指定讀音 */
+zy{font-feature-settings:"ss01"}zy.z2{font-feature-settings:"ss02"}zy.z3{font-feature-settings:"ss03"}zy.z0{font-feature-settings:"ss10"}

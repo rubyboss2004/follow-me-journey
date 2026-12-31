@@ -1,7 +1,8 @@
 // 投影引擎：一按出現一個環節。內容放在 內容_*.js 的 SCENES
 const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)];
 // 注音：字後面加 ^1、^2 選別的讀音（例：為^1 = ㄨㄟˋ），^0 不注音
-const z=t=>t.replace(/\^(\d)/g,(_,n)=>String.fromCodePoint(0xE01E0+ +n));
+// 不用隱藏的異體字記號（Safari 會讓整個字不見），改成字照寫、用字型的樣式切換讀音
+const z=t=>t.replace(/([\u4e00-\u9fff])\^(\d)/g,'<zy class="z$2">$1</zy>').replace(/\^\d/g,'');
 const SCENES=[];let si=0,st=0,busy=0;
 /* 聲音：全部即時合成，不用檔案 */
 let AC,sfxOn=1;
